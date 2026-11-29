@@ -76,16 +76,7 @@ pub fn generate(
     circles
 }
 
-pub fn blueprint(
-    mode: N,
-    min: N,
-    max: N,
-    fraction: N,
-    precision: N,
-    step: N,
-    entity: &str,
-) -> Value {
-    let circles = generate(mode >= 20, min, max, fraction, precision, step);
+pub fn blueprint(circles: Vec<DiameterPoints>, entity: &str) -> Value {
     let mut blueprints: Vec<Value> = Vec::new();
     for DiameterPoints { diameter, points } in circles {
         blueprints.push(json!({
@@ -192,8 +183,6 @@ pub fn generate_blueprint(
         false => 14,
         true => 24,
     };
-    print(
-        mode,
-        blueprint(mode, min, max, fraction, precision, step, "stone-wall"),
-    )
+    let circles = generate(mode >= 20, min, max, fraction, precision, step);
+    print(mode, blueprint(circles, "stone-wall"))
 }

@@ -1,6 +1,6 @@
 use std::env::{Args, args};
 
-use factorio_circle_generator::{N, blueprint, print};
+use factorio_circle_generator::{N, blueprint, generate, print};
 
 fn next_arg(ags: &mut Args, def: N) -> N {
     N::from_str_radix(ags.next().unwrap_or(def.to_string()).as_str(), 10).unwrap()
@@ -53,11 +53,6 @@ Circle of mines with diameters 8, 11 and 14:
     let precision = next_arg(&mut args, 22);
     let step = next_arg(&mut args, 1);
     let entity = args.next().unwrap_or(String::from("stone-wall"));
-    println!(
-        "{}",
-        print(
-            mode,
-            blueprint(mode, min, max, fraction, precision, step, &entity)
-        )
-    )
+    let circles = generate(mode >= 20, min, max, fraction, precision, step);
+    println!("{}", print(mode, blueprint(circles, &entity)))
 }
