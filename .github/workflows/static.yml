@@ -35,6 +35,8 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Wasm-Pack
         uses: jetli/wasm-pack-action@v0.4.0
+      - name: Rust Cargo cache
+        uses: raviqqe/cargo-cache@v1
       - name: Build
         run: ./build
       - name: Upload artifact
