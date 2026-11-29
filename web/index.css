@@ -16,6 +16,15 @@
     grid-template-columns: 1fr 1fr;
 }
 
+.footer {
+    align-items: baseline;
+    display: flex;
+}
+
+.footer > :first-child {
+    flex: 1;
+}
+
 .hidden {
     visibility: hidden;
 }
