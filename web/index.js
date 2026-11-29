@@ -12,6 +12,10 @@ document.addEventListener('DOMContentLoaded', function () {
     let precisionRange = document.getElementById('precisionRange');
     let step = document.getElementById('step');
     let stepRange = document.getElementById('stepRange');
+    let entity = document.getElementById('entity');
+    let entityButtons = document.querySelectorAll('[name="entity"]')
+    let tile = document.getElementById('tile');
+    let tileButtons = document.querySelectorAll('[name="tile"]')
     let preview = document.getElementById('preview');
     let blueprint = document.getElementById('blueprint');
     let note = document.getElementById('note');
@@ -102,6 +106,35 @@ document.addEventListener('DOMContentLoaded', function () {
 
     updateFractionMax();
 
+    function updateInput(input, buttons) {
+        for (let i = 0, n = buttons.length; i < n; ++i) {
+            let button = buttons.item(i);
+            if (button.checked) {
+                input.value = button.value;
+            }
+        }
+    }
+
+    function updateButtons(input, buttons) {
+        for (let i = 0, n = buttons.length; i < n; ++i) {
+            let button = buttons.item(i);
+            button.checked = (button.value === input.value);
+        }
+    }
+
+    function registerButtons(input, buttons) {
+        input.addEventListener('input', () => updateButtons(input, buttons));
+        input.addEventListener('input', render);
+        for (let i = 0, n = buttons.length; i < n; ++i) {
+            buttons.item(i).addEventListener('input', () => updateInput(input, buttons));
+            buttons.item(i).addEventListener('input', render);
+        }
+        updateButtons(input, buttons);
+    }
+
+    registerButtons(entity, entityButtons);
+    registerButtons(tile, tileButtons);
+
     quarter.addEventListener('change', render);
 
     function enableRendering() {
@@ -163,7 +196,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         }
 
-        let blueprintString = window.factorio_circle_generator_blueprint($quarter, $min, maxDiameter, $fraction, $precision, $step);
+        let blueprintString = window.factorio_circle_generator_blueprint($quarter, $min, maxDiameter, $fraction, $precision, $step, entity.value, tile.value);
         blueprint.value = blueprintString;
         navigator.clipboard.writeText(blueprintString);
     }

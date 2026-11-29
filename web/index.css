@@ -3,11 +3,35 @@
     flex-direction: column;
     gap: 10px;
     height: calc(100vh - 40px);
+    margin: 0;
     padding: 20px;
 }
 
 .blueprint {
     height: 100px;
+}
+
+.buttonlist {
+    display: flex;
+}
+
+.buttonlist img {
+    height: 20px;
+    padding: 2px;
+    width: 20px;
+}
+
+.buttonlist input {
+    display: none;
+}
+
+.buttonlist label {
+    height: 24px;
+    width: 24px;
+}
+
+.buttonlist label:has(:checked) {
+    background-color: lightsteelblue;
 }
 
 .comborange {
@@ -32,7 +56,8 @@
 .input {
     display: grid;
     gap: 5px;
-    grid-template-columns: max-content 100px 1fr;
+    grid-template-columns: max-content 190px 1fr;
+    grid-template-rows: repeat(8, 24px);
 }
 
 .preview {

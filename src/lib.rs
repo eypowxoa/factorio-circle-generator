@@ -238,6 +238,8 @@ pub fn generate_blueprint(
     fraction: N,
     precision: N,
     step: N,
+    entity: &str,
+    tile: &str,
 ) -> String {
     print(
         match quarter {
@@ -246,7 +248,16 @@ pub fn generate_blueprint(
         },
         book(
             &generate(quarter, min, max, fraction, precision, step),
-            &Item::Entity("stone-wall"),
+            &match entity {
+                "" => match tile {
+                    "" => panic!("Not selected entity or tile"),
+                    _ => Item::Tile(&tile),
+                },
+                _ => match tile {
+                    "" => Item::Entity(&entity),
+                    _ => Item::Both(&entity, &tile),
+                },
+            },
         ),
     )
 }
