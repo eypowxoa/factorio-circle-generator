@@ -179,10 +179,14 @@ pub fn generate_blueprint(
     precision: N,
     step: N,
 ) -> String {
-    let mode = match quarter {
-        false => 14,
-        true => 24,
-    };
-    let circles = generate(mode >= 20, min, max, fraction, precision, step);
-    print(mode, blueprint(circles, "stone-wall"))
+    print(
+        match quarter {
+            false => 14,
+            true => 24,
+        },
+        blueprint(
+            generate(quarter, min, max, fraction, precision, step),
+            "stone-wall",
+        ),
+    )
 }
