@@ -76,40 +76,41 @@ pub fn generate(
     circles
 }
 
-pub fn blueprint(circles: Vec<DiameterPoints>, entity: &str) -> Value {
-    let mut blueprints: Vec<Value> = Vec::new();
-    for DiameterPoints { diameter, points } in circles {
-        blueprints.push(json!({
-            "blueprint": {
-                "snap-to-grid": {"x": 1, "y": 1},
-                "absolute-snapping": true,
-                "icons": [
-                    {"signal": {"type": "virtual", "name": "shape-curve"}, "index": 1},
-                    {"signal": {"type": "virtual", "name": match diameter < 100 {
-                        true => format!("shape-curve-2"),
-                        false => format!("signal-{}", diameter / 100),
-                    }}, "index": 2},
-                    {"signal": {"type": "virtual", "name": match diameter < 10 {
-                        true => format!("shape-curve-3"),
-                        false => format!("signal-{}", diameter / 10),
-                    }}, "index": 3},
-                    {"signal": {"type": "virtual", "name": format!("signal-{}", diameter % 10)}, "index": 4},
-                ],
-                "entities": points.iter().enumerate().map(|(i, Point{ x, y })| json!({
-                    "entity_number": i + 1,
-                    "name": entity,
-                    "position": {"x": (*x as f64) + 0.5, "y": (*y as f64) + 0.5},
-                })).collect::<Vec<Value>>(),
-                "item": "blueprint",
-                "label": format!("[virtual-signal=shape-circle] {}", diameter),
-                "version": 562954249961473u64,
-            },
-            "index": blueprints.len(),
-        }));
-    }
+pub fn blueprint(points: &DiameterPoints, entity: &str, index: usize) -> Value {
+    let DiameterPoints { diameter, points } = points;
+    json!({
+        "blueprint": {
+            "snap-to-grid": {"x": 1, "y": 1},
+            "absolute-snapping": true,
+            "icons": [
+                {"signal": {"type": "virtual", "name": "shape-curve"}, "index": 1},
+                {"signal": {"type": "virtual", "name": match *diameter < 100 {
+                    true => format!("shape-curve-2"),
+                    false => format!("signal-{}", diameter / 100),
+                }}, "index": 2},
+                {"signal": {"type": "virtual", "name": match *diameter < 10 {
+                    true => format!("shape-curve-3"),
+                    false => format!("signal-{}", diameter / 10),
+                }}, "index": 3},
+                {"signal": {"type": "virtual", "name": format!("signal-{}", diameter % 10)}, "index": 4},
+            ],
+            "entities": points.iter().enumerate().map(|(i, Point{ x, y })| json!({
+                "entity_number": i + 1,
+                "name": entity,
+                "position": {"x": (*x as f64) + 0.5, "y": (*y as f64) + 0.5},
+            })).collect::<Vec<Value>>(),
+            "item": "blueprint",
+            "label": format!("[virtual-signal=shape-circle] {}", diameter),
+            "version": 562954249961473u64,
+        },
+        "index": index,
+    })
+}
+
+pub fn book(circles: &Vec<DiameterPoints>, entity: &str) -> Value {
     json!({
         "blueprint_book": {
-            "blueprints": blueprints,
+            "blueprints": circles.iter().enumerate().map(|(index, points)| blueprint(points, entity, index)).collect::<Vec<Value>>(),
             "item": "blueprint-book",
             "label": "[virtual-signal=shape-circle]",
             "icons": [{"signal": {"type": "virtual", "name": "shape-circle"}, "index": 1}],
@@ -184,8 +185,8 @@ pub fn generate_blueprint(
             false => 14,
             true => 24,
         },
-        blueprint(
-            generate(quarter, min, max, fraction, precision, step),
+        book(
+            &generate(quarter, min, max, fraction, precision, step),
             "stone-wall",
         ),
     )
