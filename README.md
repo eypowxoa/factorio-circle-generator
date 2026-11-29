@@ -6,7 +6,7 @@ Prints a blueprint book with a circle blueprints. Copy the output and paste it i
 ## Usage
 
 ```sh
-factorio-circle-generator [mode=0] [min=10] [max=120] [fraction=8] [precision=22] [step=1] [entity=stome-wall]
+factorio-circle-generator [mode=0] [min=10] [max=120] [fraction=8] [precision=22] [step=1] [entity=stome-wall] [tile=N]
 ```
 
 - `mode` - output format, 14 or maybe 24 is good.
@@ -15,7 +15,8 @@ factorio-circle-generator [mode=0] [min=10] [max=120] [fraction=8] [precision=22
 - `fraction` - subpixel circle position or 0 to generate all subpixel blueprints, 8 is good.
 - `precision` - subpixel resolution, 22 is good.
 - `step` - skip diameters between steps, 1 is good.
-- `entity` - stone-wall, land-mine or any other but not tile.
+- `entity` - entity key or N to not add entity.
+- `tile` - tile key or N to not add tile.
 
 ## Mode
 - `0` - this text.
@@ -24,6 +25,29 @@ factorio-circle-generator [mode=0] [min=10] [max=120] [fraction=8] [precision=22
 - `13` - base64.
 - `14` - blueprint.
 - `2*` - same but only quarter of circle.
+
+## Entity eaxmples:
+- `wooden-chest`
+- `iron-chest`
+- `steel-chest`
+- `small-electric-pole`
+- `medium-electric-pole`
+- `pipe`
+- `small-lamp`
+- `display-panel`
+- `heat-pipe`
+- `stone-wall`
+- `land-mine`
+
+## Tile examples:
+- `stone-path`
+- `concrete`
+- `hazard-concrete-left`
+- `hazard-concrete-right`
+- `refined-concrete`
+- `refined-hazard-concrete-left`
+- `refined-hazard-concrete-right`
+- `landfill`
 
 ## Examples:
 

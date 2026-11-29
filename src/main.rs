@@ -1,6 +1,6 @@
 use std::env::{Args, args};
 
-use factorio_circle_generator::{N, book, generate, print};
+use factorio_circle_generator::{Item, N, book, generate, print};
 
 fn next_arg(ags: &mut Args, def: N) -> N {
     N::from_str_radix(ags.next().unwrap_or(def.to_string()).as_str(), 10).unwrap()
@@ -17,7 +17,7 @@ fn main() {
 Prints a blueprint book with a circle blueprints. Copy the output and paste it into the game using the Factorio's string import function.
 
 Usage:
-{program} [mode=0] [min=10] [max=120] [fraction=8] [precision=22] [step=1] [entity=stome-wall]
+{program} [mode=0] [min=10] [max=120] [fraction=8] [precision=22] [step=1] [entity=stome-wall] [tile=N]
 
 - mode - output format, 14 or maybe 24 is good.
 - min - minimal diameter, choose what you want.
@@ -25,7 +25,8 @@ Usage:
 - fraction - subpixel circle position or 0 to generate all subpixel blueprints, 8 is good.
 - precision - subpixel resolution, 22 is good.
 - step - skip diameters between steps, 1 is good.
-- entity - stone-wall, land-mine or any other but not tile.
+- entity - entity key or N to not add entity.
+- tile - tile key or N to not add tile.
 
 Mode:
 - 0 - this text.
@@ -34,6 +35,29 @@ Mode:
 - 13 - base64.
 - 14 - blueprint.
 - 2* - same but only quarter of circle.
+
+Entity eaxmples:
+- wooden-chest
+- iron-chest
+- steel-chest
+- small-electric-pole
+- medium-electric-pole
+- pipe
+- small-lamp
+- display-panel
+- heat-pipe
+- stone-wall
+- land-mine
+
+Tile examples:
+- stone-path
+- concrete
+- hazard-concrete-left
+- hazard-concrete-right
+- refined-concrete
+- refined-hazard-concrete-left
+- refined-hazard-concrete-right
+- landfill
 
 Examples:
 
@@ -53,6 +77,17 @@ Circle of mines with diameters 8, 11 and 14:
     let precision = next_arg(&mut args, 22);
     let step = next_arg(&mut args, 1);
     let entity = args.next().unwrap_or(String::from("stone-wall"));
+    let tile = args.next().unwrap_or(String::from("N"));
+    let item = match entity.as_str() {
+        "N" => match tile.as_str() {
+            "N" => panic!("Not selected entity or tile"),
+            _ => Item::Tile(&tile),
+        },
+        _ => match tile.as_str() {
+            "N" => Item::Entity(&entity),
+            _ => Item::Both(&entity, &tile),
+        },
+    };
     let circles = generate(mode >= 20, min, max, fraction, precision, step);
-    println!("{}", print(mode, book(&circles, &entity)))
+    println!("{}", print(mode, book(&circles, &item)))
 }
