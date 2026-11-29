@@ -21,7 +21,7 @@
     display: flex;
 }
 
-.footer > :first-child {
+.footer> :first-child {
     flex: 1;
 }
 
