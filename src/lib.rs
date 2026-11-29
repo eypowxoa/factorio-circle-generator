@@ -84,7 +84,7 @@ pub fn blueprint(
     precision: N,
     step: N,
     entity: &str,
-) -> String {
+) -> Value {
     let circles = generate(mode >= 20, min, max, fraction, precision, step);
     let mut blueprints: Vec<Value> = Vec::new();
     for DiameterPoints { diameter, points } in circles {
@@ -116,7 +116,7 @@ pub fn blueprint(
             "index": blueprints.len(),
         }));
     }
-    let json = json!({
+    json!({
         "blueprint_book": {
             "blueprints": blueprints,
             "item": "blueprint-book",
@@ -125,7 +125,10 @@ pub fn blueprint(
             "active_index": 0,
             "version": 562954249961473u64,
         },
-    });
+    })
+}
+
+pub fn print(mode: N, json: Value) -> String {
     if 11 == mode || 21 == mode {
         return format!("{}", to_string_pretty(&json).unwrap());
     };
@@ -185,16 +188,12 @@ pub fn generate_blueprint(
     precision: N,
     step: N,
 ) -> String {
-    blueprint(
-        match quarter {
-            false => 14,
-            true => 24,
-        },
-        min,
-        max,
-        fraction,
-        precision,
-        step,
-        "stone-wall",
+    let mode = match quarter {
+        false => 14,
+        true => 24,
+    };
+    print(
+        mode,
+        blueprint(mode, min, max, fraction, precision, step, "stone-wall"),
     )
 }
