@@ -36,6 +36,7 @@ jobs:
       - name: Wasm-Pack
         uses: jetli/wasm-pack-action@v0.4.0
       - name: Rust Cargo cache
+        # test
         uses: raviqqe/cargo-cache@v1
       - name: Build
         run: ./build
