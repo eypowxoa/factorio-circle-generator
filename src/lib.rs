@@ -82,16 +82,16 @@ pub fn generate(
     circles
 }
 
-pub fn blueprint(points: &DiameterPoints, item: &Item, index: usize) -> Value {
+pub fn make_blueprint(points: &DiameterPoints, item: &Item, index: usize) -> Value {
     let DiameterPoints { diameter, points } = points;
     match item {
         Item::Both(entity, tile) => json!({
             "blueprint": {
                 "snap-to-grid": {"x": 1, "y": 1},
                 "absolute-snapping": true,
-                "icons": blueprint_icons(*diameter),
-                "entities": blueprint_entities(points, entity),
-                "tiles": blueprint_tiles(points, tile),
+                "icons": make_blueprint_icons(*diameter),
+                "entities": make_blueprint_entities(points, entity),
+                "tiles": make_blueprint_tiles(points, tile),
                 "item": "blueprint",
                 "label": format!("[virtual-signal=shape-circle] {}", diameter),
                 "version": 562954249961473u64,
@@ -102,8 +102,8 @@ pub fn blueprint(points: &DiameterPoints, item: &Item, index: usize) -> Value {
             "blueprint": {
                 "snap-to-grid": {"x": 1, "y": 1},
                 "absolute-snapping": true,
-                "icons": blueprint_icons(*diameter),
-                "entities": blueprint_entities(points, entity),
+                "icons": make_blueprint_icons(*diameter),
+                "entities": make_blueprint_entities(points, entity),
                 "item": "blueprint",
                 "label": format!("[virtual-signal=shape-circle] {}", diameter),
                 "version": 562954249961473u64,
@@ -114,8 +114,8 @@ pub fn blueprint(points: &DiameterPoints, item: &Item, index: usize) -> Value {
             "blueprint": {
                 "snap-to-grid": {"x": 1, "y": 1},
                 "absolute-snapping": true,
-                "icons": blueprint_icons(*diameter),
-                "tiles": blueprint_tiles(points, tile),
+                "icons": make_blueprint_icons(*diameter),
+                "tiles": make_blueprint_tiles(points, tile),
                 "item": "blueprint",
                 "label": format!("[virtual-signal=shape-circle] {}", diameter),
                 "version": 562954249961473u64,
@@ -125,7 +125,7 @@ pub fn blueprint(points: &DiameterPoints, item: &Item, index: usize) -> Value {
     }
 }
 
-fn blueprint_entities(points: &Vec<Point>, entity: &str) -> Value {
+fn make_blueprint_entities(points: &Vec<Point>, entity: &str) -> Value {
     points
         .iter()
         .enumerate()
@@ -139,7 +139,7 @@ fn blueprint_entities(points: &Vec<Point>, entity: &str) -> Value {
         .collect()
 }
 
-fn blueprint_icons(diameter: N) -> Value {
+fn make_blueprint_icons(diameter: N) -> Value {
     json!([
         {"signal": {"type": "virtual", "name": "shape-curve"}, "index": 1},
         {"signal": {"type": "virtual", "name": match diameter < 100 {
@@ -154,7 +154,7 @@ fn blueprint_icons(diameter: N) -> Value {
     ])
 }
 
-fn blueprint_tiles(points: &Vec<Point>, tile: &str) -> Value {
+fn make_blueprint_tiles(points: &Vec<Point>, tile: &str) -> Value {
     points
         .iter()
         .map(|Point { x, y }| {
@@ -166,10 +166,10 @@ fn blueprint_tiles(points: &Vec<Point>, tile: &str) -> Value {
         .collect()
 }
 
-pub fn book(circles: &Vec<DiameterPoints>, item: &Item) -> Value {
+pub fn make_book(circles: &Vec<DiameterPoints>, item: &Item) -> Value {
     json!({
         "blueprint_book": {
-            "blueprints": circles.iter().enumerate().map(|(index, points)| blueprint(points, item, index)).collect::<Vec<Value>>(),
+            "blueprints": circles.iter().enumerate().map(|(index, points)| make_blueprint(points, item, index)).collect::<Vec<Value>>(),
             "item": "blueprint-book",
             "label": "[virtual-signal=shape-circle]",
             "icons": [{"signal": {"type": "virtual", "name": "shape-circle"}, "index": 1}],
@@ -246,7 +246,7 @@ pub fn generate_blueprint(
             false => 14,
             true => 24,
         },
-        book(
+        make_book(
             &generate(quarter, min, max, fraction, precision, step),
             &match entity {
                 "" => match tile {

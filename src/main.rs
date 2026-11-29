@@ -1,6 +1,6 @@
 use std::env::{Args, args};
 
-use factorio_circle_generator::{Item, N, book, generate, print};
+use factorio_circle_generator::{Item, N, generate, make_book, print};
 
 fn next_arg(ags: &mut Args, def: N) -> N {
     N::from_str_radix(ags.next().unwrap_or(def.to_string()).as_str(), 10).unwrap()
@@ -89,5 +89,5 @@ Circle of mines with diameters 8, 11 and 14:
         },
     };
     let circles = generate(mode >= 20, min, max, fraction, precision, step);
-    println!("{}", print(mode, book(&circles, &item)))
+    println!("{}", print(mode, make_book(&circles, &item)))
 }
